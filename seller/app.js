@@ -392,7 +392,7 @@ function reverseCalc() {
   if (base <= 0) {
     // 房地合一稅 = 0，重算（實拿只扣 A 服務費）
     X = (target + run + reg + clr + landTax + loan + svcFixed) / (1 - e - sA);
-    note = '＊本情境房地合一稅基 ≤ 0，無需繳房地合一稅';
+    note = '本情境房地合一稅基 ≤ 0，無需繳房地合一稅';
   }
 
   // 推回單價

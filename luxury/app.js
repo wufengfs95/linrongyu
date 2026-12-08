@@ -147,7 +147,7 @@ function reverseLuxury() {
   if (lxSvc === 'manual') {
     const F = lxV('lx_svcManual');
     X = (target + landTax + F + fixedSum) / (1 - k - e);
-    note = `＊房地比 ${(rr.ratio*100).toFixed(2)}%、服務費固定 ${lxFmt(F)} 萬`;
+    note = `房地比 ${(rr.ratio*100).toFixed(2)}%、服務費固定 ${lxFmt(F)} 萬`;
   } else {
     const denom = 1 - k - 0.04 - e;
     if (denom <= 0) {
@@ -156,7 +156,7 @@ function reverseLuxury() {
       return;
     }
     X = (target + landTax + fixedSum) / denom;
-    note = `＊房地比 ${(rr.ratio*100).toFixed(2)}%、服務費 4%`;
+    note = `房地比 ${(rr.ratio*100).toFixed(2)}%、服務費 4%`;
   }
   document.getElementById('lx_rv_total').textContent = lxFmt(X);
   document.getElementById('lx_rv_note').textContent = note;
