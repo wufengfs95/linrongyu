@@ -248,8 +248,7 @@
     var ln=e.target.closest('[data-line-msg]'); if(!ln) return;
     e.preventDefault();
     var msg=ln.getAttribute('data-line-msg'), toast=$('vToast');
-    var open=function(ok){ if(toast) toast.textContent=ok?'已複製估價內容，LINE 開啟後貼上送出就好':''; window.open(LINE_URL,'_blank','noopener'); };
-    try{ navigator.clipboard.writeText(msg).then(function(){open(true)},function(){open(false)}); }catch(err){ open(false); }
+    try{ navigator.clipboard.writeText(msg).catch(function(){}); }catch(err){} var u='https://line.me/R/oaMessage/'+encodeURIComponent('@259hoovo')+'/?'+encodeURIComponent(msg||''), ph=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)); if(toast) toast.textContent=ph?'正在打開 LINE，訊息已經幫你打好，按送出就可以':'已複製內容，LINE 開啟後如果沒有自動帶入，貼上送出就好'; if(ph) location.href=u; else window.open(u,'_blank','noopener');
   });
 
   fetch(DATA+'meta.json'+qs(ver)).then(function(r){return r.json()}).then(function(m){

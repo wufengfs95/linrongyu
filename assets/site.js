@@ -32,14 +32,10 @@
     if(t&&t.tagName==='INPUT'&&t.type==='number'&&document.activeElement===t) t.blur();
   },{passive:true,capture:true});
 
-  // 先把訊息複製起來，再開 LINE（個人 LINE 無法預填訊息，只能請客人貼上）
+  // 開 LINE：官方帳號可以預填訊息，手機直接打開聊天室、訊息已經打好
+  // 一定要在點擊的當下就開，不能等複製完成才開，手機瀏覽器會擋掉「不是點擊當下」開的視窗
   function copyThenOpenLine(msg,toast){
-    var done=function(ok){
-      if(toast) toast.textContent=ok?'':'請手動複製：'+msg.replace(/\n/g,' ');
-      window.open(LINE_URL,'_blank','noopener');
-    };
-    try{navigator.clipboard.writeText(msg).then(function(){done(true)},function(){done(false)})}
-    catch(err){done(false)}
+    try{ navigator.clipboard.writeText(msg).catch(function(){}); }catch(err){} var u='https://line.me/R/oaMessage/'+encodeURIComponent('@259hoovo')+'/?'+encodeURIComponent(msg||''), ph=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)); if(toast) toast.textContent=ph?'正在打開 LINE，訊息已經幫你打好，按送出就可以':'已複製內容，LINE 開啟後如果沒有自動帶入，貼上送出就好'; if(ph) location.href=u; else window.open(u,'_blank','noopener');
   }
 
   // 首頁預約表單

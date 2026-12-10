@@ -518,8 +518,7 @@
     if(ln){  // 結果卡是動態產生的，自己處理「複製訊息再開 LINE」
       e.preventDefault();
       var msg=ln.getAttribute('data-line-msg'), toast=$('smToast');
-      var open=function(ok){ if(toast) toast.textContent=ok?'已複製訊息，LINE 開啟後貼上送出就好':''; window.open(LINE_URL,'_blank','noopener'); };
-      try{ navigator.clipboard.writeText(msg).then(function(){open(true)},function(){open(false)}); }catch(err){ open(false); }
+      try{ navigator.clipboard.writeText(msg).catch(function(){}); }catch(err){} var u='https://line.me/R/oaMessage/'+encodeURIComponent('@259hoovo')+'/?'+encodeURIComponent(msg||''), ph=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)); if(toast) toast.textContent=ph?'正在打開 LINE，訊息已經幫你打好，按送出就可以':'已複製內容，LINE 開啟後如果沒有自動帶入，貼上送出就好'; if(ph) location.href=u; else window.open(u,'_blank','noopener');
       return;
     }
     var go=e.target.closest('.sm-go');  // 生活機能清單：點了就把地圖移過去

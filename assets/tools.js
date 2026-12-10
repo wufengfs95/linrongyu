@@ -51,12 +51,9 @@
       return '<option'+(t===keep?' selected':'')+'>'+RT.esc(t)+'</option>'}).join('');
   };
 
-  // ---- LINE：先複製訊息再開 LINE（個人帳號連結沒辦法預填文字） ----
+  // ---- LINE：官方帳號可以預填訊息，手機直接打開聊天室；要在點擊當下就開，手機瀏覽器才不會擋 ----
   RT.line=function(msg,toast){
-    var open=function(ok){ if(toast) toast.textContent=ok?'已複製內容，LINE 開啟後貼上送出就好':'LINE 開啟後，把想問的事傳給我就好';
-      window.open(LINE_URL,'_blank','noopener'); };
-    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(msg).then(function(){open(true)},function(){open(false)});
-    else open(false);
+    try{ navigator.clipboard.writeText(msg).catch(function(){}); }catch(err){} var u='https://line.me/R/oaMessage/'+encodeURIComponent('@259hoovo')+'/?'+encodeURIComponent(msg||''), ph=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)); if(toast) toast.textContent=ph?'正在打開 LINE，訊息已經幫你打好，按送出就可以':'已複製內容，LINE 開啟後如果沒有自動帶入，貼上送出就好'; if(ph) location.href=u; else window.open(u,'_blank','noopener');
   };
   RT.copy=function(text,toast,done){
     var ok=function(){ if(toast) toast.textContent=done||'已複製'; };
