@@ -125,6 +125,8 @@ section{padding-block:88px}
 .badge{position:absolute;left:14px;top:14px;background:var(--gold);color:var(--ink);font-size:30px;font-weight:800;padding:6px 20px;border-radius:999px;letter-spacing:.04em}
 .badge.sold{background:var(--navy)}
 .badge.sample{left:auto;right:12px;background:var(--gold);color:var(--ink)}
+.badge.excl{left:auto;right:14px;background:var(--brick);color:#fff}
+.excl-tag{display:inline-block;margin:6px 0 0;padding:3px 12px;border-radius:999px;background:var(--brick);color:#fff;font-weight:800;font-size:15px;letter-spacing:.04em}
 .card-l .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .ktags{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:17px;font-weight:700;color:var(--brown)}
 .ktags span::before{content:"["}

@@ -295,7 +295,7 @@
   // 物件列表篩選
   var grid=document.getElementById('listingGrid');
   if(grid){
-    var state={area:'',type:'',price:''};
+    var state={area:'',type:'',price:'',excl:''};
     var count=document.getElementById('listingCount');
     var inRange=function(price,range){
       if(!range) return true;
@@ -305,7 +305,7 @@
     var apply=function(){
       var n=0;
       grid.querySelectorAll('.card-l').forEach(function(c){
-        var ok=(!state.area||c.dataset.area===state.area)&&(!state.type||c.dataset.type===state.type)&&inRange(parseFloat(c.dataset.price),state.price);
+        var ok=(!state.area||c.dataset.area===state.area)&&(!state.type||c.dataset.type===state.type)&&(!state.excl||c.dataset.excl===state.excl)&&inRange(parseFloat(c.dataset.price),state.price);
         c.hidden=!ok; if(ok) n++;
       });
       if(count) count.textContent=n?'共 '+n+' 間':'沒有符合的物件，換個條件看看，或直接加 LINE 問我';
