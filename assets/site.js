@@ -302,13 +302,36 @@
       var p=range.split('-');
       return price>=parseFloat(p[0]||0)&&(p[1]===''||price<parseFloat(p[1]));
     };
+    // 分頁：一頁 12 間（兩欄、三欄都排得滿）
+    var PER=12, page=1, pager=document.getElementById('listingPager');
+    var render=function(scroll){
+      var list=[].slice.call(grid.querySelectorAll('.card-l')).filter(function(c){return c.dataset.ok!=='0';});
+      var pages=Math.max(1,Math.ceil(list.length/PER)); if(page>pages) page=pages;
+      grid.querySelectorAll('.card-l').forEach(function(c){c.hidden=true;});
+      list.slice((page-1)*PER,page*PER).forEach(function(c){c.hidden=false;});
+      if(pager){
+        var h='';
+        if(pages>1){
+          h+='<button type="button" data-p="'+(page-1)+'"'+(page<2?' disabled':'')+'>‹ 上一頁</button>';
+          for(var i=1;i<=pages;i++) h+='<button type="button" data-p="'+i+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</button>';
+          h+='<button type="button" data-p="'+(page+1)+'"'+(page>=pages?' disabled':'')+'>下一頁 ›</button>';
+        }
+        pager.innerHTML=h;
+      }
+      if(scroll&&count) count.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    if(pager) pager.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-p]'); if(!b||b.disabled) return;
+      page=parseInt(b.dataset.p,10); render(true);
+    });
     var apply=function(){
       var n=0;
       grid.querySelectorAll('.card-l').forEach(function(c){
         var ok=(!state.area||c.dataset.area===state.area)&&(!state.type||c.dataset.type===state.type)&&(!state.excl||c.dataset.excl===state.excl)&&inRange(parseFloat(c.dataset.price),state.price);
-        c.hidden=!ok; if(ok) n++;
+        c.dataset.ok=ok?'1':'0'; if(ok) n++;
       });
       if(count) count.textContent=n?'共 '+n+' 間':'沒有符合的物件，換個條件看看，或直接加 LINE 問我';
+      page=1; render(false);
     };
     document.querySelectorAll('.fbtn').forEach(function(b){
       b.addEventListener('click',function(){
@@ -344,7 +367,9 @@
           arr.sort(function(a,b){ return num(a,'order')-num(b,'order'); });
         }
         arr.forEach(function(c){ grid.appendChild(c); });
+        page=1; render(false);
       });
     }
+    apply();   // 一打開就先分頁
   }
 })();
