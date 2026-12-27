@@ -2164,3 +2164,47 @@ small.lt-where{display:block;margin-top:5px;font-size:14.5px;font-weight:400;lin
 [data-era][hidden]{display:none !important}
 .rp-tag{margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--cream);font-size:13.5px;font-weight:400;font-style:normal;color:var(--muted);vertical-align:1px}
 @media (max-width:760px){ .rp-cards{grid-template-columns:1fr} }
+
+/* 線上預約頁 /book/ 的字級比照免費工具頁 /tools/（2026-12-27 使用者要求）
+   標題、引言、麵包屑＝免費工具頁 .page-head 的大小
+   區塊標題＝工具卡片標題 23.5px，內文＝工具卡片說明 19px；手機 21px／17px */
+.rt-page.bk-page main{font-size:19px;line-height:1.8}
+.bk-page .sm-top .crumbs{font-size:18px;line-height:1.7}
+.bk-page .sm-top h1{font-size:clamp(28px,4.4vw,40px)}
+.bk-page .sm-top .sm-sub{font-size:clamp(18px,2vw,23px);line-height:1.85}
+.bk-page .bk-sec h2{font-size:23.5px}
+.bk-page .bk-sec h2 small{font-size:17px}
+.bk-page .bk-hours{font-size:19px}
+.bk-page .bk-svc-hd b{font-size:20px}
+.bk-page .bk-calhd b{font-size:20px}
+.bk-page .bk-grid .bk-day{font-size:19px}
+.bk-page .bk-slothd{font-size:20px}
+.bk-page .bk-chip span,.bk-page .bk-time{font-size:19px}
+.bk-page .bk-lab{font-size:19px}
+.bk-page .bk-form .field label{font-size:19px}
+.bk-page #bkForm input[type=text],.bk-page #bkForm input[type=email],.bk-page #bkForm textarea{font-size:19px}
+.bk-page .bk-or{font-size:19px}
+.bk-page .bk-done b{font-size:23.5px}
+.bk-page .bk-done p{font-size:19px}
+.bk-page .bk-note b{font-size:20px}
+.bk-page .bk-note p{font-size:19px}
+@media (max-width:760px){
+  .rt-page.bk-page main{font-size:17px}
+  .bk-page .bk-sec h2{font-size:21px}
+  .bk-page .bk-sec h2 small{font-size:16px}
+  .bk-page .bk-hours{font-size:17px}
+  .bk-page .bk-svc-hd b{font-size:18px}
+  .bk-page .bk-calhd b{font-size:19px}
+  .bk-page .bk-grid .bk-day{font-size:17px}
+  .bk-page .bk-slothd{font-size:18px}
+  .bk-page .bk-chip span,.bk-page .bk-time{font-size:17px}
+  .bk-page .bk-lab{font-size:17px}
+  .bk-page .bk-form .field label{font-size:17px}
+  .bk-page .bk-form .rt-small{font-size:15.5px}
+  .bk-page #bkForm input[type=text],.bk-page #bkForm input[type=email],.bk-page #bkForm textarea{font-size:17px}
+  .bk-page .bk-or{font-size:17px}
+  .bk-page .bk-done b{font-size:19px}
+  .bk-page .bk-done p{font-size:16.5px}
+  .bk-page .bk-note b{font-size:18px}
+  .bk-page .bk-note p{font-size:17px}
+}
