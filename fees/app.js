@@ -156,7 +156,7 @@
         L('臺灣地區消費者物價總指數（稅務專用）',
           A('https://www.stat.gov.tw/cp.aspx?n=2665', '主計總處・時間數列查詢')
           + ' 第 4 項「各年月為基期之消費者物價總指數－稅務專用」'
-          + '這是一張矩陣表，要用「前次移轉的年月」去對，目前最新是 <b>115 年 9 月版</b>'
+          + '這是一張矩陣表，要用「前次移轉的年月」去對，目前最新是 <b class="fe-cpi-ver">' + (typeof CPI !== 'undefined' && CPI ? CPI.ver.replace(/^民國\s*/, '') : '115 年 11 月版') + '</b>'
           + '規則：<b>指數低於 100% 時仍以 100% 計</b>，所以近一兩年內的短期買賣多半就是 100%', 1),
         L('改良土地費用（選填，可以扣）',
           '工程受益費繳納收據、土地重劃費用證明書、改良土地費用證明書，有繳過就一定要附，可以扣稅基'),
@@ -269,6 +269,7 @@
   fetch(HERE + 'cpi.json').then(function (r) { return r.json(); }).then(function (d) {
     CPI = d;
     var n = $('ltCpiNote'); if (n) n.textContent = '資料版本：' + d.ver;
+    [].forEach.call(document.querySelectorAll('.fe-cpi-ver'), function (e) { e.textContent = d.ver.replace(/^民國\s*/, ''); });   // 說明文字的版本跟著 cpi.json，不用另外改
     fillCpi();
   }).catch(function () {});
 
