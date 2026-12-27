@@ -176,6 +176,8 @@
       var b=thumbs[cur];
       var clean=b.getAttribute('data-clean');
       main.src=(cleanOn&&clean)?clean:b.getAttribute('data-src');
+      var sm=document.getElementById('gallerySmall');   // 手機看 720px 小圖
+      if(sm) sm.srcset=(cleanOn&&clean)?b.getAttribute('data-clean-s'):(b.querySelector('img').dataset.orig||b.querySelector('img').getAttribute('src'));
       if(note){
         var miss=cleanOn&&!clean;
         note.hidden=!miss;
