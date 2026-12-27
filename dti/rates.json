@@ -85,7 +85,7 @@
       "years": 30,
       "tag": "公股",
       "src": "https://www.bankchb.com/frontend/mashup.jsp?funcId=ebd36fcb15",
-      "checked": "2026-09-25"
+      "checked": "2026-12-28"
     },
     {
       "bank": "臺灣銀行",
@@ -94,7 +94,7 @@
       "text": "官網只公告牌告利率 3.37%～3.77%，實際依個案核定、通常低於牌告",
       "years": 30,
       "tag": "公股",
-      "src": "https://www.bot.com.tw/Business/Loans/ConsumerLoan/Pages/consumer_rate_o.aspx",
+      "src": "https://www.bot.com.tw/tw/footer/information-disclosure/legal-disclaimers/consumer-loan",
       "checked": "2026-09-25"
     }
   ]
