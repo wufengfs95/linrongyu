@@ -224,7 +224,7 @@ section.lp{padding-block:12px 72px;font-size:26px}
 .pc-rows a{color:var(--brick);font-weight:700;margin-left:8px;white-space:nowrap}
 .agent-card{container-type:inline-size;margin-top:16px;border:1px solid var(--cream-line);border-radius:var(--radius);padding:20px;background:var(--cream);display:grid;gap:10px}
 .ag-head{display:flex;gap:12px;align-items:center}
-.ag-photo{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;box-sizing:border-box;padding:3px;background:#fff;border:3px solid #31A342}
+.ag-photo{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:#fff}
 .ag-head b{display:block;font-size:34px;font-weight:800;color:var(--navy);letter-spacing:.04em}
 .ag-meta{display:grid;gap:3px;margin-top:10px;font-size:clamp(13px,calc(100cqw / var(--len,14)),18px)}
 .ag-meta span{display:block;font-size:inherit;line-height:1.75;color:var(--muted)}
