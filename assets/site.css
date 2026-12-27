@@ -1600,7 +1600,7 @@ section.tq-wrap{padding-block:16px 72px}
   .bk-sec h2 i{width:30px;height:30px;font-size:16px}
   .bk-days{grid-template-columns:repeat(4,1fr)}
   .bk-chip span,.bk-time{font-size:18px;padding:9px 16px}
-  .bk-go{font-size:21px}
+  .bk-go{font-size:24px}   /* 2026-12-27 使用者要求：手機版送出預約鈕比照免費工具頁按鈕 24px */
   .bk-lab{font-size:18px}
   .bk-hint{font-size:16.5px}
   .bk-pre{font-size:17px}
