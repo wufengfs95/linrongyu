@@ -4,7 +4,7 @@
   var RT=window.RT, $=RT.$, esc=RT.esc, KEY='rt-track';
   var SITES=[[/591\.com\.tw/,'591'],[/sinyi\.com\.tw/,'信義'],[/yungching\.com\.tw/,'永慶'],[/hbhousing\.com\.tw/,'住商'],
              [/etwarm\.com\.tw/,'東森'],[/u-trust\.com\.tw/,'有巢氏'],[/twhg\.com\.tw/,'台灣房屋'],[/rakuya\.com\.tw/,'樂屋'],
-             [/housefun\.com\.tw/,'好房網'],[/wufengfs95\.github\.io/,'容瑜']];
+             [/housefun\.com\.tw/,'好房網'],[/0973263569\.com|wufengfs95\.github\.io/,'容瑜']];
   var today=RT.today;
   function site(u){ for(var i=0;i<SITES.length;i++) if(SITES[i][0].test(u)) return SITES[i][1]; try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return '其他'} }
   function load(){ return RT.store.get(KEY,[]); }
