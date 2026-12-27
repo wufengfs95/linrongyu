@@ -2,8 +2,8 @@
 (function () {
   var $ = RT.$, num = RT.val, esc = RT.esc, comma = RT.comma;
 
-  // 新青安 3.0：前 3 年一段式 1.775%、最長 40 年、額度一般 1,000 萬（財政部國庫署公告，2026-09-29 核對；變動時也要改 build.py 出價試算頁的「青安 3.0 重點整理」表）
-  var QA = { rate: 1.775, years: 40, cap: 1000 };
+  // 新青安 3.0：前 3 年一段式 1.9%、最長 40 年、額度一般 1,000 萬（財政部國庫署 nta.gov.tw/singlehtml/108，115-12-23 更新，2026-12-27 核對；變動時也要改 build.py 出價試算頁的「青安 3.0 重點整理」表）
+  var QA = { rate: 1.9, years: 40, cap: 1000 };
   var KEY = 'rt-offer';
   // 使用者要求：填的數字一律不保存（重新整理或關掉網頁就清空，每次解鎖都是空白的）
   try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}   // 舊版存過的數字一併清掉

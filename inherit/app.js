@@ -2,9 +2,12 @@
 (function () {
   var $ = RT.$, num = RT.val;
 
-  // 115 年度遺產稅金額（財政部公告，自 111 年起未調整）
-  var TAX = { free: 1333, spouse: 553, child: 56, parent: 138, care: 56, funeral: 138 };
-  // 課稅級距金額依遺贈稅法 12-1 按物價指數調整，自 114/1/1 起適用（115 年度維持同額）
+  // 遺產稅扣除額（財政部公告，113/1/1 起適用，116 年度未調整）
+  var TAX = { spouse: 553, child: 56, parent: 138, care: 56, funeral: 138 };
+  // 免稅額看過世那天：115/12/31 以前 1,333 萬，116/1/1 起 1,492 萬
+  // 來源：財政部 115/12/1 台財稅字第11504670220號公告，https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1ecba4d5f4a84ea3a8f4ab49b0898247 ，2026-12-27 核對
+  function freeOf(died) { return died >= '2027-01-01' ? 1492 : 1333; }
+  // 課稅級距金額依遺贈稅法 12-1 按物價指數調整，自 114/1/1 起適用（115、116 年度維持同額）
   // 第三個數字是累進差額（萬）：稅額＝遺產淨額 × 稅率 － 累進差額
   var BRACKET = [[5621, 0.10, 0], [11242, 0.15, 281.05], [Infinity, 0.20, 843.15]];
   var NEWLAW = '2027-02-17';   // 民法 1223 修正施行日（115/8/17 公布，公布後六個月施行）
@@ -52,13 +55,13 @@
     return 0;
   }
 
-  function estateTax(f, net) {
+  function estateTax(f, net, free) {
     var ded = TAX.funeral;
     var lines = [['喪葬費扣除額', TAX.funeral]];
     if (f.spouse) { ded += TAX.spouse; lines.push(['配偶扣除額', TAX.spouse]); }
     if (f.kid > 0) { ded += TAX.child * f.kid; lines.push(['直系血親卑親屬 ' + f.kid + ' 人 × 56 萬', TAX.child * f.kid]); }
     if (f.par > 0) { ded += TAX.parent * f.par; lines.push(['父母 ' + f.par + ' 人 × 138 萬（遺有父母就能扣）', TAX.parent * f.par]); }
-    var taxable = Math.max(0, net - TAX.free - ded);
+    var taxable = Math.max(0, net - free - ded);
     var tax = 0, br = null;
     for (var i = 0; i < BRACKET.length; i++) {
       if (taxable <= BRACKET[i][0]) { br = BRACKET[i]; break; }
@@ -79,7 +82,7 @@
     if (!s.out.length) {
       box.innerHTML = '<div class="v-empty"><b>結果會出現在這裡</b>'
         + '<p>先勾配偶、填人數，就會算出：<br>・每個人的應繼分（民法 1138、1141、1144）'
-        + '<br>・每個人最少保障的特留分（民法 1223）<br>・遺產稅粗估（115 年度免稅額與扣除額）</p></div>';
+        + '<br>・每個人最少保障的特留分（民法 1223）<br>・遺產稅粗估（免稅額依過世日期帶入 115 或 116 年度）</p></div>';
       return;
     }
 
@@ -115,11 +118,11 @@
 
     var taxHtml = '';
     if (money) {
-      var t = estateTax(f, net);
+      var free = freeOf(died), t = estateTax(f, net, free);
       taxHtml = '<h3 class="ih-h3">遺產稅粗估</h3>'
         + '<table class="v-table ih-table"><tbody>'
         + '<tr><td>遺產總額</td><td>' + fw(net) + '</td></tr>'
-        + '<tr><td>免稅額</td><td>−' + fw(TAX.free) + '</td></tr>'
+        + '<tr><td>免稅額（' + (free === 1492 ? '116 年度' : '115 年度') + '）</td><td>−' + fw(free) + '</td></tr>'
         + t.lines.map(function (l) { return '<tr><td>' + l[0] + '</td><td>−' + fw(l[1]) + '</td></tr>'; }).join('')
         + '<tr class="sum"><td>課稅遺產淨額</td><td>' + fw(t.taxable) + '</td></tr>'
         + '<tr class="sum"><td>應納遺產稅（' + t.rate + '%）</td><td>' + fw(t.tax) + '</td></tr>'
